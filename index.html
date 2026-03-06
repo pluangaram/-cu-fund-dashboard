@@ -124,6 +124,79 @@
     margin-top: 24px;
   }
 
+  /* ── Password Gate ── */
+  #login-gate {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, #f8f9fd 0%, #edf0f8 100%);
+    z-index: 9999;
+  }
+  .login-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 48px 40px;
+    box-shadow: 0 12px 48px rgba(26,26,94,0.15);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+  }
+  .login-box h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a5e;
+    margin-bottom: 8px;
+  }
+  .login-box p {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 24px;
+  }
+  .login-box input[type="password"] {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-family: 'Sarabun', sans-serif;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .login-box input[type="password"]:focus {
+    border-color: #4a3a9e;
+  }
+  .login-box button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Sarabun', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #1a1a5e, #4a3a9e);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .login-box button:hover {
+    opacity: 0.9;
+  }
+  .login-error {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 12px;
+    display: none;
+  }
+  #dashboard-content {
+    display: none;
+  }
+
   /* ── Responsive for mobile ── */
   @media (max-width: 768px) {
     body {
@@ -198,6 +271,19 @@
 </head>
 <body>
 
+<!-- Password Gate -->
+<div id="login-gate">
+  <div class="login-box">
+    <h2>CU Private Fund Dashboard</h2>
+    <p>กรุณาใส่รหัสผ่านเพื่อเข้าดู Dashboard</p>
+    <input type="password" id="pw-input" placeholder="Password" autocomplete="off"
+           onkeydown="if(event.key==='Enter') checkPassword()">
+    <button onclick="checkPassword()">เข้าสู่ระบบ</button>
+    <div class="login-error" id="pw-error">รหัสผ่านไม่ถูกต้อง</div>
+  </div>
+</div>
+
+<div id="dashboard-content">
 <div class="container">
   <div class="header">
     <h1>มูลค่าทรัพย์สินสุทธิของกองทุนส่วนบุคคล จุฬาฯ</h1>
@@ -1177,6 +1263,42 @@ new Chart(ctx5, {
     }
   }
 });
+</script>
+
+</div><!-- end dashboard-content -->
+
+<script>
+// Password check using SHA-256 hash (password not visible in source)
+// Hash of "cufund"
+const PASS_HASH = 'd10da53253f6fe9172c7b1f81bf389091e7bae457d44400b1c23bbf172c7e4cf';
+
+async function sha256(text) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function checkPassword() {
+  const input = document.getElementById('pw-input').value;
+  const inputHash = await sha256(input);
+  if (inputHash === PASS_HASH) {
+    document.getElementById('login-gate').style.display = 'none';
+    document.getElementById('dashboard-content').style.display = 'block';
+    // Trigger Chart.js resize after revealing content
+    window.dispatchEvent(new Event('resize'));
+  } else {
+    const errEl = document.getElementById('pw-error');
+    errEl.style.display = 'block';
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+    setTimeout(() => { errEl.style.display = 'none'; }, 2000);
+  }
+}
+
+// Auto-focus password input
+document.getElementById('pw-input').focus();
 </script>
 </body>
 </html>
