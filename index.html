@@ -123,6 +123,77 @@
     color: #bbb;
     margin-top: 24px;
   }
+
+  /* ── Responsive for mobile ── */
+  @media (max-width: 768px) {
+    body {
+      padding: 12px 10px;
+    }
+    .header h1 {
+      font-size: 20px;
+    }
+    .header .subtitle {
+      font-size: 13px;
+    }
+    .summary-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .card {
+      min-width: unset;
+      padding: 14px 20px;
+    }
+    .card-primary .value,
+    .card-secondary .value {
+      font-size: 28px;
+    }
+    .card-primary .label,
+    .card-secondary .label {
+      font-size: 12px;
+    }
+    .total-badge {
+      font-size: 16px;
+      padding: 4px 10px;
+      top: 8px;
+      right: 10px;
+    }
+    .chart-wrapper {
+      padding: 14px 10px 12px;
+      border-radius: 12px;
+    }
+    .chart-wrapper h2 {
+      font-size: 16px !important;
+    }
+    .chart-wrapper h3 {
+      font-size: 14px !important;
+    }
+    .legend-row {
+      gap: 6px;
+    }
+    .legend-item {
+      padding: 6px 10px;
+      gap: 6px;
+    }
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+    }
+    .legend-label {
+      font-size: 11px;
+    }
+    .legend-detail {
+      font-size: 10px;
+    }
+    /* Force allocation grid to single column */
+    .alloc-grid {
+      grid-template-columns: 1fr !important;
+    }
+    /* Notes grid to single column */
+    .notes-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -164,7 +235,7 @@
       สัดส่วนการลงทุน ณ ก.พ. 2569
     </h2>
     <p style="font-size:13px; color:#888; margin-bottom:16px;">NAV รวม 62,783 ล้านบาท</p>
-    <div style="display:grid; grid-template-columns:400px 1fr; gap:28px; align-items:center;">
+    <div class="alloc-grid" style="display:grid; grid-template-columns:400px 1fr; gap:28px; align-items:center;">
       <div style="position:relative;">
         <canvas id="allocChart" width="400" height="400"></canvas>
       </div>
@@ -235,7 +306,7 @@
       หมายเหตุ: สูตรการคำนวณ TWR และ XIRR
     </h2>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px;">
+    <div class="notes-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:24px;">
       <!-- TWR Box -->
       <div style="background:#fff; border-radius:14px; padding:20px 24px; border-left:4px solid #1a6b9e;">
         <h3 style="font-size:16px; font-weight:700; color:#1a6b9e; margin-bottom:10px;">TWR — Time-Weighted Return (ผลตอบแทนตามเวลา)</h3>
@@ -272,7 +343,7 @@
 
     <!-- การตีความ -->
     <h3 style="font-size:16px; font-weight:700; color:#1a1a5e; margin-bottom:14px;">การตีความ: เปรียบเทียบ TWR กับ XIRR</h3>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:18px;">
+    <div class="notes-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:18px;">
       <div style="background:#fff; border-radius:12px; padding:16px 20px; border:1px solid #c8e6c9;">
         <div style="font-size:15px; font-weight:700; color:#2e7d32; margin-bottom:8px;">TWR &lt; XIRR → จังหวะ cashflow ดี</div>
         <p style="font-size:13px; color:#555; line-height:1.7; margin:0;">
